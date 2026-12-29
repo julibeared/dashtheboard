@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DC Command Center</title>
+<meta name="claude:search" content="Personal student dashboard with calendar, to-dos, habit streaks, Adobe training, aviation notes and a reading library, styled as a cyberpunk DC command deck with typewriter lettering.">
+
+</head><body>
+<!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="css/styles.css">
+
+  
+  
+  <div id="bootSequence" title="Tap to skip">
+    <div class="boot-scan"></div>
+    <div class="boot-frame">
+      <div class="boot-core">
+        <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <circle class="r1" cx="100" cy="100" r="92" stroke="#2f8f68" stroke-width="1" stroke-dasharray="3 9"/>
+          <circle class="r2" cx="100" cy="100" r="80" stroke="#74bd9c" stroke-width="2" stroke-dasharray="90 40 14 40"/>
+          <path class="hex" pathLength="1" d="M100 34l57 33v66l-57 33-57-33V67Z" stroke="#74bd9c" stroke-width="1.5"/>
+        </svg>
+        <div class="boot-mark">J5807</div>
+      </div>
+      <div class="boot-title">COMMAND DECK</div>
+      <div class="boot-log">
+        <div style="--d:.7s">&gt; secure link established</div>
+        <div style="--d:1.6s">&gt; loading habit telemetry</div>
+        <div style="--d:2.5s">&gt; calendar deck ready</div>
+        <div style="--d:3.4s">&gt; welcome back, Juls</div>
+      </div>
+      <div class="boot-line"><i></i></div>
+    </div>
+  </div>
+  <script>
+    (function(){var b=document.getElementById('bootSequence');function end(){b&&b.remove()}
+    b.addEventListener('click',end);setTimeout(end,matchMedia('(prefers-reduced-motion:reduce)').matches?800:5000)})();
+  </script>
+  <div id="loadVeil"><div id="loadVeilText">Loading your data…</div></div>
+  <div class="flex min-h-screen">
+    <!-- ================================================================= -->
+    <!-- DESKTOP PLANET SIDEBAR                                            -->
+    <!-- ================================================================= -->
+    <aside class="desktop-sidebar w-64 shrink-0 border-r border-[var(--wire-border-dim)] bg-[var(--glass-sidebar)] backdrop-blur-md flex flex-col justify-between p-4 sticky top-0 h-screen">
+      <div>
+        <!-- Crest Header -->
+        <div class="flex items-center gap-3 px-2 pb-5 mb-4 border-b border-[var(--wire-border-dim)]">
+          <div class="w-10 h-10 rounded-lg border border-[var(--accent-active)]/50 bg-[var(--accent-active-dim)] flex items-center justify-center shrink-0">
+            <span class="orb" data-orb="argo" data-size="30"></span>
+          </div>
+          <div class="min-w-0">
+            <div class="font-heading text-lg font-bold tracking-[0.08em] text-[var(--text-primary)] leading-none">SECTOR J5807</div>
+            <div class="font-mono-tech text-[9px] tracking-[0.18em] text-[#c93838] uppercase mt-1">THE HOUSE OF EL</div>
+          </div>
+        </div>
+
+        <!-- 7 Planet Navigation Items -->
+        <nav class="space-y-1" aria-label="Planet Navigation">
+          <button class="planet-nav-btn active" data-planet="argo">
+            <span class="orb" data-orb="argo" data-size="30"></span>
+            <div>
+              <div class="font-heading text-base font-bold tracking-wider leading-tight">ARGO</div>
+              <div class="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase">Command Deck</div>
+            </div>
+          </button>
+          <button class="planet-nav-btn" data-planet="earth">
+            <span class="orb" data-orb="earth" data-size="30"></span>
+            <div>
+              <div class="font-heading text-base font-bold tracking-wider leading-tight">EARTH</div>
+              <div class="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase">Calendar &amp; Reminders</div>
+            </div>
+          </button>
+          <button class="planet-nav-btn" data-planet="daxam">
+            <span class="orb" data-orb="daxam" data-size="30"></span>
+            <div>
+              <div class="font-heading text-base font-bold tracking-wider leading-tight">DAXAM</div>
+              <div class="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase">Training Folders</div>
+            </div>
+          </button>
+          <button class="planet-nav-btn" data-planet="krypton">
+            <span class="orb" data-orb="krypton" data-size="30"></span>
+            <div>
+              <div class="font-heading text-base font-bold tracking-wider leading-tight">KRYPTON</div>
+              <div class="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase">Aviation / AMT</div>
+            </div>
+          </button>
+          <button class="planet-nav-btn" data-planet="rann">
+            <span class="orb" data-orb="rann" data-size="30"></span>
+            <div>
+              <div class="font-heading text-base font-bold tracking-wider leading-tight">RANN</div>
+              <div class="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase">Archive &amp; History</div>
+            </div>
+          </button>
+          <button class="planet-nav-btn" data-planet="literature">
+            <span class="orb" data-orb="literature" data-size="30"></span>
+            <div><div class="font-heading text-base font-bold tracking-wider leading-tight">RANN // LITERATURE</div><div class="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase">Words &amp; Reading</div></div>
+          </button>
+          <button class="planet-nav-btn" data-planet="languages">
+            <span class="orb" data-orb="languages" data-size="30"></span>
+            <div><div class="font-heading text-base font-bold tracking-wider leading-tight">LANGUAGE LAB</div><div class="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase">Mandarin Studies</div></div>
+          </button>
+          <button class="planet-nav-btn" data-planet="kandor">
+            <span class="orb" data-orb="kandor" data-size="30"></span>
+            <div>
+              <div class="font-heading text-base font-bold tracking-wider leading-tight">KANDOR</div>
+              <div class="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase">Library Vault</div>
+            </div>
+          </button>
+          <button class="planet-nav-btn" data-planet="oa">
+            <span class="orb" data-orb="oa" data-size="30"></span>
+            <div>
+              <div class="font-heading text-base font-bold tracking-wider leading-tight">OA</div>
+              <div class="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase">Habit Summary</div>
+            </div>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Utility Link: FORTRESS -->
+      <div class="pt-4 border-t border-[var(--wire-border-dim)] space-y-2.5">
+        <div class="px-2">
+          <div class="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+            <span id="syncIndicatorDot" class="w-2 h-2 rounded-full bg-[#74bd9c]"></span>
+            <span id="syncIndicatorText">Connecting…</span>
+          </div>
+          <div id="liveClock" class="font-mono-tech text-xs text-[var(--text-secondary)] mt-0.5">--:--:--</div>
+        </div>
+        <button class="planet-nav-btn" data-planet="fortress">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.1H21a2 2 0 1 1 0 4h-.09c-.63.08-1.14.5-1.51 1.1z"/></svg>
+          <div>
+            <div class="font-heading text-sm font-bold tracking-wider leading-tight">FORTRESS</div>
+            <div class="font-mono-tech text-[9px] text-[var(--text-muted)] uppercase">Settings &amp; Sync</div>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================================================================= -->
+    <!-- MAIN VIEWPORT                                                     -->
+    <!-- ================================================================= -->
+    <main class="main-area flex-1 min-w-0 p-4 sm:p-6 lg:p-7 max-w-[1440px] mx-auto w-full">
+      <!-- Mobile Header -->
+      <div class="lg:hidden flex items-center justify-between pb-3 mb-4 border-b border-[var(--wire-border-dim)]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg border border-[var(--accent-active)]/50 bg-[var(--accent-active-dim)] flex items-center justify-center">
+            <span class="orb" data-orb="argo" data-size="24"></span>
+          </div>
+          <span class="font-heading text-lg font-bold tracking-wider">SECTOR J5807</span>
+        </div>
+        <button class="btn-bp-ghost px-2.5 py-1.5 text-[10px]" data-planet="fortress">FORTRESS</button>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- 1. ARGO — MAIN COMMAND DASHBOARD                                -->
+      <!-- =============================================================== -->
+      <section id="planet-argo" class="space-y-5">
+        <!-- Greeting + Green Fire / Solar Flame Streak Banner -->
+        <div class="bp-card p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="font-mono-tech text-[11px] text-[var(--text-muted)]" id="argoDateLine">TUESDAY // DECEMBER 29, 2026</span>
+            </div>
+            <h1 id="argoGreeting" class="font-heading text-3xl sm:text-4xl font-bold tracking-wide text-[var(--text-primary)]">
+              GOOD AFTERNOON, JULS.
+            </h1>
+            <p class="text-sm text-[var(--text-secondary)] mt-1">Trinity monitors online. Use <strong class="text-[#e5be5c]">SEM BREAK</strong> anytime so rest days never break your momentum.</p>
+          </div>
+
+          <!-- Green Fire Streak + Sem Break Toggle + Yearly Mini-Flames -->
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button id="layoutBtn" type="button" class="btn-bp-ghost min-h-[48px]">Customize layout</button>
+            <button id="semBreakToggleBtn" class="btn-bp-ghost min-h-[48px] px-3.5 border-[#e5be5c]/50 text-[#e5be5c]" title="Toggle Sem Break Mode">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <span id="semBreakLabel">SEM BREAK: OFF</span>
+            </button>
+
+            <div class="bp-subcard px-4 py-2.5 flex items-center gap-3 border-[var(--accent-active)]/50">
+              <svg class="core-pulse w-10 h-10 shrink-0" viewBox="0 0 40 40" fill="none" stroke="var(--accent-active)">
+                <path d="M20 2l16 9v18l-16 9-16-9V11Z" stroke-width="1.5"/><circle cx="20" cy="20" r="11" stroke-width="1" stroke-dasharray="3 3"/><circle cx="20" cy="20" r="6" stroke-width="2.5"/><path d="M13 12h14M13 28h14" stroke-width="2"/>
+              </svg>
+              <div>
+                <div class="font-mono-tech text-[9px] uppercase tracking-[0.14em] text-[var(--accent-active)]">Emerald Fire Streak</div>
+                <div class="font-heading text-2xl font-bold leading-none mt-0.5"><span id="argoMainStreak">0</span> <span class="text-xs font-mono-tech text-[var(--text-secondary)]">DAYS</span></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bp-subcard px-3 py-2 text-center">
+                <div class="font-mono-tech text-[9px] uppercase text-[#c0abff]">Read / Yr</div>
+                <div id="miniReadYr" class="font-heading text-xl font-bold text-[var(--text-primary)]">0</div>
+              </div>
+              <div class="bp-subcard px-3 py-2 text-center">
+                <div class="font-mono-tech text-[9px] uppercase text-[#f0ca78]">Write / Yr</div>
+                <div id="miniWriteYr" class="font-heading text-xl font-bold text-[var(--text-primary)]">0</div>
+              </div>
+              <div class="bp-subcard px-3 py-2 text-center">
+                <div class="font-mono-tech text-[9px] uppercase text-[#8ee88a]">Learn / Yr</div>
+                <div id="miniLearnYr" class="font-heading text-xl font-bold text-[var(--text-primary)]">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARGO Main Grid -->
+        <div id="layoutBar" class="hidden bp-card p-4 text-sm"></div>
+        <div id="argoGrid" class="grid gap-5">
+          <div data-widget="factWidget" class="bp-card p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+            <span class="orb" data-orb="rann" data-size="64"></span>
+            <div class="flex-1 min-w-0">
+              <h2 class="font-heading text-xl">DAILY FACT FROM RANN</h2>
+              <div id="argoFactCat" class="font-mono-tech text-[10px] uppercase text-[var(--text-muted)]"></div>
+              <p id="argoFactText" class="text-base leading-relaxed mt-1"></p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button id="argoNextFactBtn" type="button" class="btn-bp-ghost">Next Fact</button>
+              <button id="argoSaveFactBtn" type="button" class="btn-bp">Save</button>
+            </div>
+          </div>
+
+          <!-- Calendar Preview -->
+          <div data-widget="calPreview" class="bp-card p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--krypton-blue)]">Earth Sync Feed</div>
+                  <h2 class="font-heading text-xl font-bold tracking-wide">CALENDAR &amp; REMINDERS</h2>
+                </div>
+                <div class="flex gap-2">
+                  <button class="btn-bp" id="argoQuickEventBtn">+ Quick Event</button>
+                  <button class="btn-bp-ghost" data-planet="earth">Full View</button>
+                  <label for="importIcsIn" class="btn-bp-ghost cursor-pointer">Import Apple Cal</label>
+                  <a class="btn-bp-ghost" href="https://www.icloud.com/calendar" target="_blank" rel="noopener">Open iCloud ↗</a>
+                </div>
+              </div>
+              <div id="argoWeekStrip" class="grid grid-cols-7 gap-1.5 sm:gap-2 mb-4"></div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="bp-subcard p-3">
+                  <div class="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--construct-emerald)] mb-2">Today's Events &amp; Reminders</div>
+                  <div id="argoTodayEvents" class="space-y-1.5 text-xs"></div>
+                </div>
+                <div class="bp-subcard p-3">
+                  <div class="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--solar-gold)] mb-2">Upcoming Deadlines</div>
+                  <div id="argoUpcomingEvents" class="space-y-1.5 text-xs"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- To-Do & Reminders List -->
+          <div data-widget="todoWidget" class="bp-card p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">Mission Queue</div>
+                <h2 class="font-heading text-xl font-bold tracking-wide">TO-DO &amp; REMINDERS</h2>
+              </div>
+              <span id="todoCountBadge" class="badge cat-amt">0 LEFT</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-2">
+              <input id="todoTextIn" type="text" class="input-bp sm:col-span-6" placeholder="Add task or reminder..." />
+              <select id="todoPrioIn" class="input-bp sm:col-span-3">
+                <option value="CRITICAL">Critical</option>
+                <option value="HIGH">High</option>
+                <option value="NORMAL" selected>Normal</option>
+              </select>
+              <select id="todoCatIn" class="input-bp sm:col-span-3">
+                <option value="amt">AMT</option>
+                <option value="fitness">Fitness</option>
+                <option value="creative">Creative</option>
+                <option value="personal">Personal</option>
+                <option value="reading">Reading</option>
+                <option value="organization">Org</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-3">
+              <input id="todoDueIn" type="date" class="input-bp sm:col-span-7" />
+              <button id="todoAddBtn" type="button" class="btn-bp sm:col-span-5">+ Add Task</button>
+            </div>
+            <div id="todoList" class="space-y-2 flex-1 overflow-y-auto max-h-[320px] pr-1"></div>
+          </div>
+
+          <!-- Daily Habit Check-In (Large Tactile Symbol Selector Pills) -->
+          <div data-widget="habitWidget" class="bp-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#c93838]">Telemetry // Willpower &amp; Rest</div>
+                <h2 class="font-heading text-xl font-bold tracking-wide">DAILY HABIT CHECK-IN</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="markAllBreakBtn" class="btn-bp-ghost border-[#e5be5c]/50 text-[#e5be5c] text-[10px]">Sem Break All</button>
+                <span id="argoHabitPct" class="font-mono-tech text-xs text-[var(--accent-active)]">0%</span>
+                <button class="btn-bp-ghost" data-planet="earth">Reminders</button>
+                <button class="btn-bp-ghost" data-planet="oa">Yearly Summary ↗</button>
+              </div>
+            </div>
+            <div class="prog-track mb-3"><div id="argoHabitBar" class="prog-fill" style="width:0%"></div></div>
+            <div class="flex flex-wrap gap-3 font-mono-tech text-[10px] text-[var(--text-secondary)] mb-3">
+              <span class="inline-flex items-center gap-1 text-[#74bd9c]">● DONE</span>
+              <span class="inline-flex items-center gap-1 text-[#e5be5c]">❚❚ BREAK / SEM BREAK</span>
+              <span class="inline-flex items-center gap-1 text-[#5ca2f2]">◷ BUSY</span>
+              <span class="inline-flex items-center gap-1 text-[#8da4ad]">☾ LAZY</span>
+            </div>
+            <div id="argoHabitList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Daily Routine -->
+          <div data-widget="routineWidget" class="bp-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--solar-gold)]">Daily Cadence</div>
+                <h2 class="font-heading text-xl font-bold tracking-wide">ROUTINE</h2>
+              </div>
+              <span class="font-mono-tech text-[10px] text-[var(--text-muted)]">AUTOSAVE</span>
+            </div>
+            <div class="space-y-2.5">
+              <div class="bp-subcard p-2.5">
+                <div class="font-mono-tech text-[10px] uppercase text-[var(--solar-gold)] mb-1">Morning</div>
+                <textarea id="rtMorning" rows="2" class="input-bp w-full text-xs resize-none"></textarea>
+              </div>
+              <div class="bp-subcard p-2.5">
+                <div class="font-mono-tech text-[10px] uppercase text-[var(--construct-emerald)] mb-1">Afternoon</div>
+                <textarea id="rtAfternoon" rows="2" class="input-bp w-full text-xs resize-none"></textarea>
+              </div>
+              <div class="bp-subcard p-2.5">
+                <div class="font-mono-tech text-[10px] uppercase text-[var(--krypton-blue)] mb-1">Evening</div>
+                <textarea id="rtEvening" rows="2" class="input-bp w-full text-xs resize-none"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Progress Overview -->
+          <div data-widget="progressWidget" class="bp-card p-5">
+            <div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)] mb-1">Sector Telemetry</div>
+            <h2 class="font-heading text-xl font-bold tracking-wide mb-3">QUICK PROGRESS OVERVIEW</h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div class="bp-subcard p-3.5">
+                <div class="flex justify-between font-mono-tech text-[10px] uppercase mb-1.5"><span class="text-[#82b1ff]">Fitness</span><span id="qpFitVal">0%</span></div>
+                <div class="prog-track"><div id="qpFitBar" class="prog-fill" style="width:0%; background: var(--krypton-blue);"></div></div>
+              </div>
+              <div class="bp-subcard p-3.5">
+                <div class="flex justify-between font-mono-tech text-[10px] uppercase mb-1.5"><span class="text-[#5ef0b4]">Aviation / AMT</span><span id="qpAvVal">0</span></div>
+                <div class="prog-track"><div id="qpAvBar" class="prog-fill" style="width:0%;"></div></div>
+              </div>
+              <div class="bp-subcard p-3.5">
+                <div class="flex justify-between font-mono-tech text-[10px] uppercase mb-1.5"><span class="text-[#f0ca78]">Creative Training</span><span id="qpCrVal">0%</span></div>
+                <div class="prog-track"><div id="qpCrBar" class="prog-fill" style="width:0%; background: var(--solar-gold);"></div></div>
+              </div>
+              <div class="bp-subcard p-3.5">
+                <div class="flex justify-between font-mono-tech text-[10px] uppercase mb-1.5"><span class="text-[#c0abff]">Reading</span><span id="qpRdVal">0</span></div>
+                <div class="prog-track"><div id="qpRdBar" class="prog-fill" style="width:0%; background: #b18cff;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scratchpad & Mimipoot -->
+          <div data-widget="notesWidget" class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div class="bp-card p-5 xl:col-span-7">
+              <div class="flex justify-between items-center mb-2">
+                <h2 class="font-heading text-lg font-bold tracking-wide">QUICK SCRATCHPAD</h2>
+                <span class="font-mono-tech text-[10px] text-[var(--text-muted)]">AUTOSAVE</span>
+              </div>
+              <textarea id="quickScratch" rows="3" class="input-bp w-full font-mono-tech text-xs leading-relaxed" placeholder="Thoughts, reminders, AMT formulas..."></textarea>
+            </div>
+            <div class="bp-card p-5 xl:col-span-5 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <h2 class="font-heading text-lg font-bold tracking-wide text-[var(--solar-gold)]">MIMIPOOT // ASSISTANT</h2>
+                  <span class="badge cat-creative">AI DECK</span>
+                </div>
+                <p id="mimiReply" class="text-xs font-mono-tech text-[var(--text-secondary)] bg-[#050914]/70 border border-[var(--wire-border-dim)] rounded-lg p-3 min-h-[60px]">
+                  Standing by, Jules. Ask about your streak, tasks, habits, or Adobe files.
+                </p>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <input id="mimiIn" type="text" class="input-bp flex-1" placeholder="Ask mimipoot..." />
+                <button id="mimiBtn" class="btn-bp">Send</button>
+              </div>
+            </div>
+          </div>
+          <article class="bp-card p-5" data-widget="dailyWord">
+            <div class="flex items-center justify-between gap-3 mb-3"><span class="badge">RANN / WORD OF THE DAY</span><span class="font-mono-tech text-[10px] text-[var(--text-muted)]">LITERATURE FEED</span></div>
+            <div id="argoWord" class="font-heading text-3xl tracking-wide">—</div>
+            <div id="argoWordMeta" class="font-mono-tech text-xs text-[var(--accent-active)] mt-1">WORD // DEFINITION</div>
+            <p id="argoWordDef" class="text-sm text-[var(--text-secondary)] mt-3 leading-relaxed"></p>
+            <button class="btn-bp-ghost mt-4" data-planet="literature">OPEN LITERATURE ARCHIVE →</button>
+          </article>
+          <article class="bp-card p-5" data-widget="mandarinWidget">
+            <div class="flex items-center justify-between gap-3 mb-3"><span class="badge">LANGUAGE LAB / MANDARIN</span><span class="font-mono-tech text-[10px] text-[var(--text-muted)]">DAILY PHRASE</span></div>
+            <div id="argoMandarinHan" class="font-heading text-3xl tracking-wide">你好</div>
+            <div id="argoMandarinPinyin" class="font-mono-tech text-sm text-[var(--accent-active)] mt-1">nǐ hǎo</div>
+            <p id="argoMandarinMeaning" class="text-sm text-[var(--text-secondary)] mt-3">Hello.</p>
+            <button class="btn-bp-ghost mt-4" data-planet="languages">OPEN LANGUAGE LAB →</button>
+          </article>
+        </div>
+              </section>
+
+      <!-- =============================================================== -->
+      <!-- 2. EARTH — CALENDAR & APPLE CALENDAR / REMINDERS SYNC           -->
+      <!-- =============================================================== -->
+      <section id="planet-earth" class="hidden space-y-5">
+        <div class="bp-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <span class="badge cat-fitness mb-1">PLANET: EARTH</span>
+              <h1 class="font-heading text-3xl font-bold tracking-wide">CALENDAR &amp; REMINDERS</h1>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button class="cal-view-btn btn-bp" data-cview="month">Month</button>
+              <button class="cal-view-btn btn-bp-ghost" data-cview="week">Week</button>
+              <button class="cal-view-btn btn-bp-ghost" data-cview="agenda">Agenda</button>
+              <button id="earthNewEventBtn" class="btn-bp">+ New Event / Reminder</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between mb-4">
+            <button id="calPrev" class="btn-bp-ghost">← Prev</button>
+            <h2 id="calHeaderTitle" class="font-heading text-xl font-bold tracking-widest uppercase">DECEMBER 2026</h2>
+            <div class="flex gap-2">
+              <button id="calToday" class="btn-bp-ghost">Today</button>
+              <button id="calNext" class="btn-bp-ghost">Next →</button>
+            </div>
+          </div>
+
+          <div id="earthCalendarView"></div>
+        </div>
+
+        <!-- Apple Calendar & Reminders Sync Panel -->
+        <div class="bp-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--krypton-blue)]">Cross-Device Sync Bridge</div>
+              <h2 class="font-heading text-xl font-bold tracking-wide">APPLE CALENDAR &amp; REMINDERS (.ICS)</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="exportIcsBtn" class="btn-bp">Export for Apple Calendar (.ics)</button>
+              <label for="importIcsIn" class="btn-bp-ghost cursor-pointer">Import Apple Calendar (.ics)</label>
+              <input id="importIcsIn" type="file" accept=".ics,text/calendar" class="hidden" />
+            </div>
+          </div>
+          <div class="bp-subcard p-4 text-xs text-[var(--text-secondary)] space-y-2 leading-relaxed">
+            <div class="font-mono-tech text-[var(--solar-gold)] uppercase">APPLE CALENDAR BRIDGE // FILE SYNC (LIVE SYNC NEEDS A SECURE BACKEND)</div>
+            <p><strong>Apple to here:</strong> on a Mac, open Calendar, pick a calendar, then File → Export → Export. Then press <strong>Import Apple Calendar (.ics)</strong>. Importing again updates items instead of duplicating them. Repeating events are filled in for the next 12 months. Deletions in Apple are not removed here.</p>
+            <p><strong>Here to Apple:</strong> press <strong>Export for Apple Calendar (.ics)</strong> and open the file. Reminders arrive as calendar events with an alert, not in the Reminders app.</p>
+            <p><strong>About live sync:</strong> Apple Calendar does not update this page by itself. Export and import again when your calendar changes.</p>
+          </div>
+        </div>
+        <div class="bp-card p-5">
+          <h2 class="font-heading text-xl mb-2">HABIT REMINDERS (IPHONE &amp; IPAD)</h2>
+          <p class="text-xs text-[var(--text-secondary)] mb-3 leading-relaxed">Set a time for each habit, or clear it to skip. Download the file, open it on your iPhone, and add the events to a new iCloud calendar named Habits. Your iPad gets them through iCloud, and Apple Calendar sends a daily alert. Ticking a habit here does not silence that day's alert. To change times later, delete the Habits calendar first, then add the new file.</p>
+          <div id="reminderList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3"></div>
+          <button id="reminderIcsBtn" type="button" class="btn-bp">Download reminders (.ics)</button>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- 3. DAXAM — TRAINING (SEPARATE FOLDER PLANETS / FILES)           -->
+      <!-- =============================================================== -->
+      <section id="planet-daxam" class="hidden space-y-5">
+        <div id="daxamFolderIndex" class="space-y-5">
+          <div class="bp-card p-5">
+            <span class="badge cat-creative mb-1">PLANET: DAXAM</span>
+            <h1 class="font-heading text-3xl font-bold tracking-wide">DAXAM TRAINING SYSTEM</h1>
+            <p class="text-sm text-[var(--text-secondary)] mt-1">Choose a planet to open its course, lessons, notes and projects.</p>
+          </div>
+
+          <div class="star-map">
+            <button data-open-file="photoshop" class="planet-world">
+              <span class="orb" data-orb="photoshop" data-size="140"></span>
+              <div class="planet-plate" style="border-color:#74bd9c">
+                <div class="font-mono-tech text-[10px]" style="color:#74bd9c">PHOTOSHOP.FILE</div>
+                <h2 class="font-heading text-2xl">Photoshop</h2>
+                <div class="flex justify-between font-mono-tech text-[10px] my-1"><span>PROGRESS</span><span id="daxPsPct">0%</span></div>
+                <div class="prog-track"><div id="daxPsBar" class="prog-fill" style="width:0%; background:#74bd9c"></div></div>
+              </div>
+            </button>
+            <button data-open-file="aftereffects" class="planet-world">
+              <span class="orb" data-orb="aftereffects" data-size="140"></span>
+              <div class="planet-plate" style="border-color:#4b8dff">
+                <div class="font-mono-tech text-[10px]" style="color:#4b8dff">AFTER_EFFECTS.FILE</div>
+                <h2 class="font-heading text-2xl">After Effects</h2>
+                <div class="flex justify-between font-mono-tech text-[10px] my-1"><span>PROGRESS</span><span id="daxAePct">0%</span></div>
+                <div class="prog-track"><div id="daxAeBar" class="prog-fill" style="width:0%; background:#4b8dff"></div></div>
+              </div>
+            </button>
+            <button data-open-file="premiere" class="planet-world">
+              <span class="orb" data-orb="premiere" data-size="140"></span>
+              <div class="planet-plate" style="border-color:#e6b85c">
+                <div class="font-mono-tech text-[10px]" style="color:#e6b85c">PREMIERE_PRO.FILE</div>
+                <h2 class="font-heading text-2xl">Premiere Pro</h2>
+                <div class="flex justify-between font-mono-tech text-[10px] my-1"><span>PROGRESS</span><span id="daxPrPct">0%</span></div>
+                <div class="prog-track"><div id="daxPrBar" class="prog-fill" style="width:0%; background:#e6b85c"></div></div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dedicated Opened File View -->
+        <div id="daxamFileView" class="hidden space-y-5"></div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- 4. KRYPTON — AVIATION (AMT KNOWLEDGE CENTER)                    -->
+      <!-- =============================================================== -->
+      <section id="planet-krypton" class="hidden space-y-5">
+        <div class="bp-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="badge cat-personal mb-1">PLANET: KRYPTON</span>
+              <h1 class="font-heading text-3xl font-bold tracking-wide">AVIATION / AMT DATABASE</h1>
+            </div>
+            <button id="addAmtBtn" class="btn-bp">+ Add Entry</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-5">
+            <input id="amtSearch" type="text" class="input-bp md:col-span-6" placeholder="Search systems, engines, components, terminology..." />
+            <select id="amtFilter" class="input-bp md:col-span-6">
+              <option value="ALL">All Categories</option>
+              <option>Aircraft Systems</option><option>Engines</option><option>Components</option>
+              <option>Terminology</option><option>Aircraft Profiles</option><option>History</option>
+              <option>Pioneers</option><option>Maintenance Concepts</option><option>Saved References</option>
+            </select>
+          </div>
+          <div id="amtGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="bp-card p-5">
+          <div class="flex justify-between items-center mb-2">
+            <h2 class="font-heading text-lg font-bold tracking-wide">PERSONAL AMT STUDY NOTES</h2>
+            <span class="font-mono-tech text-[10px] text-[var(--text-muted)]">AUTOSAVE</span>
+          </div>
+          <textarea id="amtNotesArea" rows="4" class="input-bp w-full font-mono-tech text-xs leading-relaxed" placeholder="Log powerplant formulas, ATA chapters, inspection notes..."></textarea>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- 5. RANN — ARCHIVE (HISTORY & GENERAL KNOWLEDGE)                 -->
+      <!-- =============================================================== -->
+      <section id="planet-rann" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="bp-card p-5 lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="badge cat-fitness">PLANET: RANN // DAILY FACT</span>
+                <span id="rannFactCat" class="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase">History</span>
+              </div>
+              <p id="rannFactText" class="text-lg font-light leading-relaxed my-3">Loading fact...</p>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <button id="rannNextFactBtn" class="btn-bp-ghost">Next Fact</button>
+              <button id="rannSaveFactBtn" class="btn-bp">Save to Archive</button>
+            </div>
+          </div>
+
+          <div class="bp-card p-5 lg:col-span-5">
+            <h2 class="font-heading text-xl font-bold tracking-wide mb-3">RESEARCH QUEUE</h2>
+            <div class="space-y-2.5">
+              <input id="rannInput" type="text" class="input-bp w-full" placeholder="Add fact or research topic..." />
+              <div class="flex gap-2">
+                <select id="rannCatIn" class="input-bp flex-1">
+                  <option>World History</option><option>Philippine History</option><option>Science</option>
+                  <option>Ancient Civilizations</option><option>General Knowledge</option>
+                </select>
+                <button id="rannAddBtn" class="btn-bp">Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bp-card p-5">
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+            <h2 class="font-heading text-xl font-bold tracking-wide">SAVED ARCHIVE</h2>
+            <select id="rannFilter" class="input-bp">
+              <option value="ALL">All Categories</option>
+              <option>World History</option><option>Philippine History</option><option>Science</option>
+              <option>Ancient Civilizations</option><option>General Knowledge</option>
+            </select>
+          </div>
+          <div id="rannList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- 6. KANDOR — LIBRARY (GOODREADS & READING VAULT)                 -->
+      <!-- =============================================================== -->
+      <section id="planet-kandor" class="hidden space-y-5">
+        <div class="bp-card p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="badge cat-reading mb-1">PLANET: KANDOR</span>
+            <h1 class="font-heading text-3xl font-bold tracking-wide">LIBRARY VAULT</h1>
+            <p class="text-sm text-[var(--text-secondary)] mt-1">Import your Goodreads CSV (goodreads.com → My Books → Import and export → Export Library). Import a new export any time to update your shelves.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="kandorLogSessionBtn" class="btn-bp">Log Reading Session</button>
+            <label for="grCsvIn" class="btn-bp-ghost cursor-pointer">Import Goodreads CSV</label>
+            <input id="grCsvIn" type="file" accept=".csv" class="hidden" />
+            <button id="kandorAddBookBtn" class="btn-bp-ghost">+ Add Book</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button class="k-shelf-btn btn-bp" data-shelf="ALL">All Shelves</button>
+          <button class="k-shelf-btn btn-bp-ghost" data-shelf="currently-reading">Currently Reading</button>
+          <button class="k-shelf-btn btn-bp-ghost" data-shelf="to-read">To-Read</button>
+          <button class="k-shelf-btn btn-bp-ghost" data-shelf="read">Read</button>
+        </div>
+
+        <div id="kandorGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- 7. OA — HABIT SUMMARY (NEW DEDICATED YEARLY LOG PAGE)           -->
+      <!-- =============================================================== -->
+      <section id="planet-oa" class="hidden space-y-5">
+        <div class="bp-card p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="badge cat-amt mb-1">PLANET: OA // YEARLY RECORD</span>
+            <h1 class="font-heading text-3xl font-bold tracking-wide">HABIT SUMMARY &amp; ANNUAL LOG</h1>
+            <p class="text-sm text-[var(--text-secondary)] mt-1">Track total completions, Green Fire streaks, and BUSY vs LAZY misses across the year.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="oaExportCsvBtn" class="btn-bp-ghost">Export Yearly CSV</button>
+            <button id="oaExportJsonBtn" class="btn-bp">Export Yearly JSON</button>
+          </div>
+        </div>
+
+        <!-- Dedicated Quick-Log Cards for Reading, Writing, Learning -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bp-card p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-mono-tech text-[10px] uppercase text-[#c0abff]">Reading This Year</div>
+              <div class="font-heading text-3xl font-bold"><span id="oaReadTotal">0</span> <span class="text-xs font-mono-tech text-[var(--text-muted)]">TIMES</span></div>
+            </div>
+            <button class="btn-bp" data-quick-log="reading">+ Log Today</button>
+          </div>
+          <div class="bp-card p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-mono-tech text-[10px] uppercase text-[#f0ca78]">Writing This Year</div>
+              <div class="font-heading text-3xl font-bold"><span id="oaWriteTotal">0</span> <span class="text-xs font-mono-tech text-[var(--text-muted)]">TIMES</span></div>
+            </div>
+            <button class="btn-bp" data-quick-log="writing">+ Log Today</button>
+          </div>
+          <div class="bp-card p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-mono-tech text-[10px] uppercase text-[#5ef0b4]">Learning This Year</div>
+              <div class="font-heading text-3xl font-bold"><span id="oaLearnTotal">0</span> <span class="text-xs font-mono-tech text-[var(--text-muted)]">TIMES</span></div>
+            </div>
+            <button class="btn-bp" data-quick-log="general">+ Log Today</button>
+          </div>
+        </div>
+
+        <!-- 12-Month Blueprint Heatmap -->
+        <div class="bp-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-heading text-xl font-bold tracking-wide">12-MONTH CONSISTENCY HEATMAP</h2>
+            <span class="font-mono-tech text-[10px] text-[var(--text-muted)]">INTENSITY = HABITS COMPLETED / DAY</span>
+          </div>
+          <div id="oaHeatmap" class="overflow-x-auto pb-2"></div>
+        </div>
+
+        <!-- All Habits Yearly Breakdown Table/Cards -->
+        <div class="bp-card p-5">
+          <h2 class="font-heading text-xl font-bold tracking-wide mb-4">ALL HABITS BREAKDOWN</h2>
+          <div id="oaHabitsBreakdown" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- 8. FORTRESS — SETTINGS & SYNC                                   -->
+      <!-- =============================================================== -->
+      <section id="planet-fortress" class="hidden space-y-5">
+        <div class="bp-card p-5">
+          <span class="badge cat-creative mb-1">SANCTUARY: FORTRESS</span>
+          <h1 class="font-heading text-3xl font-bold tracking-wide">SETTINGS &amp; SYNC</h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Accent Switcher & Profile -->
+          <div class="bp-card p-5 space-y-4">
+            <h2 class="font-heading text-xl font-bold tracking-wide">THEME ACCENT &amp; PROFILE</h2>
+            <div>
+              <label class="block font-mono-tech text-[10px] uppercase text-[var(--text-muted)] mb-1">Primary Construct Accent</label>
+              <select id="setAccentSel" class="input-bp w-full">
+                <option value="emerald">Emerald Circuit (Green Lantern)</option>
+                <option value="krypton">Kryptonian Blue (Supergirl)</option>
+                <option value="batman">Batcave Alert Red &amp; Steel (Batman)</option>
+                <option value="solar">Solar Gold (House of El)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono-tech text-[10px] uppercase text-[var(--text-muted)] mb-1">Commander Name</label>
+              <input id="setCmdName" type="text" class="input-bp w-full" placeholder="JULS" />
+            </div>
+            <button id="saveFortressBtn" class="btn-bp">Save Preferences</button>
+          </div>
+
+          <!-- Sync & Backups -->
+          <div class="bp-card p-5 space-y-4">
+            <h2 class="font-heading text-xl font-bold tracking-wide">CROSS-DEVICE SYNC &amp; BACKUP</h2>
+            <div class="bp-subcard p-3 text-xs text-[var(--text-secondary)]">
+              <div class="font-mono-tech text-[var(--accent-active)] uppercase mb-1">Status</div>
+              <div id="fortressSyncStatus">Connecting…</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="fExportJson" class="btn-bp">Export JSON Backup</button>
+              <label for="fImportJson" class="btn-bp-ghost cursor-pointer">Import JSON Backup</label>
+              <input id="fImportJson" type="file" accept=".json" class="hidden" />
+              <button id="fExportIcs" class="btn-bp-ghost">Export .ICS</button>
+              <button id="fResetBtn" class="btn-bp-ghost text-[#f0828f] border-[#c93b4b]/50 hover:bg-[#c93b4b]/20">Reset Dashboard</button>
+            </div>
+          </div>
+
+          <div class="bp-card p-5 lg:col-span-2">
+            <h2 class="font-heading text-xl font-bold tracking-wide mb-3">EDIT HABITS</h2>
+            <div id="habitEditor" class="space-y-2 mb-3"></div>
+            <div class="flex gap-2">
+              <input id="newHabitIn" type="text" class="input-bp flex-1 min-w-0" placeholder="New habit..." />
+              <button id="newHabitBtn" type="button" class="btn-bp">+ Add Habit</button>
+            </div>
+          </div>
+
+          <!-- Widget Visibility -->
+          <div class="bp-card p-5 lg:col-span-2">
+            <h2 class="font-heading text-xl font-bold tracking-wide mb-3">ARGO WIDGET VISIBILITY</h2>
+            <div id="fortressWidgetsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+        </div>
+      </section>
+      <section id="planet-literature" class="space-y-5 hidden">
+    <header class="bp-card p-6">
+      <div class="badge mb-3">PLANET: RANN / LITERATURE DIVISION</div>
+      <h1 class="font-heading text-3xl sm:text-4xl tracking-wide">THE WORD ARCHIVE</h1>
+      <p class="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl">A small daily practice in language, literature, and precise expression. One useful word at a time.</p>
+    </header>
+    <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_.8fr] gap-4">
+      <article class="bp-card p-6">
+        <div class="font-mono-tech text-[10px] tracking-widest text-[var(--text-muted)]">TODAY'S WORD // RANN DISPATCH</div>
+        <div id="litWord" class="font-heading text-4xl sm:text-5xl mt-3">—</div>
+        <div id="litPronunciation" class="font-mono-tech text-xs text-[var(--accent-active)] mt-2"></div>
+        <p id="litDefinition" class="text-[var(--text-secondary)] mt-4 leading-relaxed"></p>
+        <div class="bp-subcard p-4 mt-5"><div class="font-mono-tech text-[10px] text-[var(--text-muted)] mb-2">IN A SENTENCE</div><p id="litExample" class="text-sm italic leading-relaxed"></p></div>
+        <button id="litAnotherBtn" class="btn-bp mt-5">NEXT WORD ↗</button>
+      </article>
+      <article class="bp-card p-6">
+        <div class="badge mb-3">PERSONAL WORD BANK</div>
+        <h2 class="font-heading text-xl">Keep a word</h2>
+        <p class="text-xs text-[var(--text-muted)] mt-1">Save today's word with a note of your own.</p>
+        <textarea id="litNote" class="input-bp w-full mt-4" rows="4" placeholder="Write your own sentence or a note..."></textarea>
+        <button id="litSaveBtn" class="btn-bp mt-3">SAVE TO MY WORD BANK</button>
+        <div id="litSavedList" class="space-y-2 mt-5"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="planet-languages" class="space-y-5 hidden">
+    <header class="bp-card p-6">
+      <div class="badge mb-3">PLANET: KANDOR / LANGUAGE DIVISION</div>
+      <h1 class="font-heading text-3xl sm:text-4xl tracking-wide">MANDARIN LANGUAGE LAB</h1>
+      <p class="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl">Practical Mandarin phrases with simplified characters, pinyin, meaning, and a short usage note. Learn one phrase, then say it aloud.</p>
+    </header>
+    <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-4">
+      <article class="bp-card p-6">
+        <div class="flex items-center justify-between"><span class="badge">PHRASE TRAINING</span><span id="mandarinCount" class="font-mono-tech text-[10px] text-[var(--text-muted)]">01 / 10</span></div>
+        <div id="mandarinHan" class="font-heading text-5xl sm:text-6xl mt-6">你好</div>
+        <div id="mandarinPinyin" class="font-mono-tech text-base text-[var(--accent-active)] mt-3">nǐ hǎo</div>
+        <div id="mandarinMeaning" class="text-lg mt-3">Hello.</div>
+        <p id="mandarinUsage" class="text-sm text-[var(--text-secondary)] mt-4 leading-relaxed"></p>
+        <div class="flex flex-wrap gap-2 mt-6"><button id="mandarinPrev" class="btn-bp-ghost">← PREVIOUS</button><button id="mandarinNext" class="btn-bp">NEXT PHRASE →</button></div>
+      </article>
+      <article class="bp-card p-6">
+        <div class="badge mb-3">STUDY METHOD</div>
+        <h2 class="font-heading text-xl">A simple daily loop</h2>
+        <ol class="list-decimal pl-5 text-sm text-[var(--text-secondary)] space-y-3 mt-4">
+          <li>Read the Chinese characters first.</li><li>Say the pinyin and pay attention to the tones.</li><li>Cover the meaning and try to recall it.</li><li>Use the phrase in a sentence or a real conversation.</li>
+        </ol>
+        <div class="bp-subcard p-4 mt-6"><div class="font-mono-tech text-[10px] text-[var(--text-muted)]">TONE REMINDER</div><p class="text-sm text-[var(--text-secondary)] mt-2">Mandarin uses four main tones plus a neutral tone. The tone mark changes the pronunciation and can change the meaning.</p></div>
+      </article>
+    </div>
+  </section>
+
+</main>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- MOBILE BOTTOM NAV (Compact Touch-Friendly)                        -->
+  <!-- ================================================================= -->
+  <nav class="mobile-bottom-nav fixed bottom-0 left-0 right-0 bg-[#060d18]/95 backdrop-blur-md border-t border-[var(--wire-border-dim)] flex items-center justify-around gap-2 overflow-x-auto z-50 py-1.5 px-2" aria-label="Mobile Navigation">
+    <button class="flex flex-col items-center py-1 text-[var(--accent-active)]" data-planet="argo"><span class="orb" data-orb="argo" data-size="22"></span><span class="font-mono-tech text-[8px] mt-1">ARGO</span></button>
+    <button class="flex flex-col items-center py-1 text-[var(--text-muted)]" data-planet="earth"><span class="orb" data-orb="earth" data-size="22"></span><span class="font-mono-tech text-[8px] mt-1">EARTH</span></button>
+    <button class="flex flex-col items-center py-1 text-[var(--text-muted)]" data-planet="daxam"><span class="orb" data-orb="daxam" data-size="22"></span><span class="font-mono-tech text-[8px] mt-1">DAXAM</span></button>
+    <button class="flex flex-col items-center py-1 text-[var(--text-muted)]" data-planet="literature"><span class="orb" data-orb="literature" data-size="22"></span><span class="font-mono-tech text-[8px] mt-1">LIT</span></button>
+    <button class="flex flex-col items-center py-1 text-[var(--text-muted)]" data-planet="languages"><span class="orb" data-orb="languages" data-size="22"></span><span class="font-mono-tech text-[8px] mt-1">中文</span></button>
+    <button class="flex flex-col items-center py-1 text-[var(--text-muted)]" data-planet="krypton"><span class="orb" data-orb="krypton" data-size="22"></span><span class="font-mono-tech text-[8px] mt-1">KRYP</span></button>
+    <button class="flex flex-col items-center py-1 text-[var(--text-muted)]" data-planet="rann"><span class="orb" data-orb="rann" data-size="22"></span><span class="font-mono-tech text-[8px] mt-1">RANN</span></button>
+    <button class="flex flex-col items-center py-1 text-[var(--text-muted)]" data-planet="kandor"><span class="orb" data-orb="kandor" data-size="22"></span><span class="font-mono-tech text-[8px] mt-1">KAND</span></button>
+    <button class="flex flex-col items-center py-1 text-[var(--text-muted)]" data-planet="oa"><span class="orb" data-orb="oa" data-size="22"></span><span class="font-mono-tech text-[8px] mt-1">OA</span></button>
+  </nav>
+
+  <!-- Custom In-App Modal (Zero native alert/prompt/confirm) -->
+  <div id="bpModal" class="modal-wrap hidden">
+    <div class="bp-card p-5 w-full max-w-md space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="bpModalTitle" class="font-heading text-xl font-bold tracking-wide">Modal</h3>
+        <button id="bpModalClose" class="btn-bp-ghost px-2 py-1 text-xs">✕</button>
+      </div>
+      <div id="bpModalBody" class="space-y-3 text-sm"></div>
+      <div id="bpModalFoot" class="flex justify-end gap-2 pt-2 border-t border-[var(--wire-border-dim)]"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="bpToast" class="fixed top-4 right-4 z-[90] hidden bp-card px-4 py-2 font-mono-tech text-xs text-[var(--accent-active)]"></div>
+
+  <script src="js/app.js"></script>
+
+</body></html>
